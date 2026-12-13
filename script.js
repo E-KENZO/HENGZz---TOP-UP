@@ -253,11 +253,8 @@ function initBanner() {
   restartAuto();
 }
 document.addEventListener('DOMContentLoaded', () => {
-
-  // 1. Start Banner
   initBanner();
 
-  // 2. Roblox Username Lookup
   document.getElementById('checkPlayerBtn')
     ?.addEventListener('click', lookupRobloxUser);
 
@@ -269,18 +266,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-  // 3. Select Robux Package
   document.querySelectorAll('.package-card').forEach(card => {
-    card.addEventListener('click', () => {
-      selectPackage(card);
-    });
+    card.addEventListener('click', () => selectPackage(card));
   });
 
-  // 4. Open KHQR Payment
   document.getElementById('payNow')
     ?.addEventListener('click', beginPayment);
 
-  // 5. Close KHQR
   document.getElementById('closeKhqr')
     ?.addEventListener('click', closePaymentModal);
 
@@ -290,5 +282,4 @@ document.addEventListener('DOMContentLoaded', () => {
         closePaymentModal();
       }
     });
-
 });
