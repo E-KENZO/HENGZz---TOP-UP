@@ -1,0 +1,11 @@
+{
+  "roblox": [
+    { "id": "rbx80", "name": "80 Robux", "price": 0.99 },
+    { "id": "rbx160", "name": "160 Robux", "price": 1.99 },
+    { "id": "rbx400", "name": "400 Robux", "price": 4.99 },
+    { "id": "rbx800", "name": "800 Robux", "price": 9.99 },
+    { "id": "rbx1700", "name": "1,700 Robux", "price": 19.99 },
+    { "id": "rbx4500", "name": "4,500 Robux", "price": 49.99 },
+    { "id": "rbx10000", "name": "10,000 Robux", "price": 99.99 }
+  ]
+}
