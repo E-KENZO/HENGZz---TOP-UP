@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Top Up | E-KENZO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ff-header">
+  <a href="index.html" class="back-btn"><img src="assets/icons/arrow.jpg" alt="Back"></a>
+  <h1 class="ff-title">ROBLOX</h1>
+  <a href="index.html" class="home-btn"><img src="assets/icons/home.jpg" alt="Home"></a>
+</header>
+<section class="player-box" id="robloxLookup">
+  <h2>ពិនិត្យឈ្មោះ Roblox</h2>
+  <p class="roblox-help">សូមបញ្ចូល Username Roblox របស់អ្នក ដើម្បីបង្ហាញឈ្មោះ និង Avatar។</p>
+  <input type="text" id="player-id" placeholder="បញ្ចូល Roblox Username" autocomplete="off" maxlength="20">
+  <button id="checkPlayerBtn" type="button">ស្វែងរកអ្នកប្រើប្រាស់</button>
+  <div id="loading" class="roblox-status" style="display:none">⏳ កំពុងស្វែងរក...</div>
+  <div id="lookupError" class="roblox-error" role="alert" style="display:none"></div>
+  <div id="player-info" class="player-info" style="display:none">
+    <img id="robloxAvatar" src="assets/icons/player.png" class="player-avatar" alt="Roblox Avatar">
+    <div class="player-detail">
+      <h3 id="player-name">Roblox User</h3>
+      <p>Username: <strong id="robloxUsername">-</strong></p>
+      <p>User ID: <strong id="player-id-show">-</strong></p>
+    </div>
+  </div>
+  <p class="roblox-verified" id="verifiedMessage" style="display:none">✓ បានផ្ទៀងផ្ទាត់គណនី Roblox រួចរាល់</p>
+</section>
+<section class="package-section" id="packageSection">
+  <h2>ជ្រើសរើសកញ្ចប់ Robux</h2>
+  <p class="roblox-help">សូមផ្ទៀងផ្ទាត់ Username មុនពេលជ្រើសរើសកញ្ចប់។</p>
+  <div class="package-grid" id="robuxPackages">
+    <button class="package-card" type="button" data-name="80 Robux" data-price="0.99"><img src="assets/icons/robux.svg" alt="Robux"><h3>80 Robux</h3><p>$0.99</p></button>
+    <button class="package-card" type="button" data-name="160 Robux" data-price="1.99"><img src="assets/icons/robux.svg" alt="Robux"><h3>160 Robux</h3><p>$1.99</p></button>
+    <button class="package-card" type="button" data-name="400 Robux" data-price="4.99"><img src="assets/icons/robux.svg" alt="Robux"><h3>400 Robux</h3><p>$4.99</p></button>
+    <button class="package-card" type="button" data-name="800 Robux" data-price="9.99"><img src="assets/icons/robux.svg" alt="Robux"><h3>800 Robux</h3><p>$9.99</p></button>
+    <button class="package-card" type="button" data-name="1,700 Robux" data-price="19.99"><img src="assets/icons/robux.svg" alt="Robux"><h3>1,700 Robux</h3><p>$19.99</p></button>
+    <button class="package-card" type="button" data-name="4,500 Robux" data-price="49.99"><img src="assets/icons/robux.svg" alt="Robux"><h3>4,500 Robux</h3><p>$49.99</p></button>
+    <button class="package-card" type="button" data-name="10,000 Robux" data-price="99.99"><img src="assets/icons/robux.svg" alt="Robux"><h3>10,000 Robux</h3><p>$99.99</p></button>
+  </div>
+</section>
+<section id="paymentSection" class="payment-section">
+  <h2 class="payment-title">Payment Method</h2>
+  <label class="pay-card"><img src="assets/icons/aba.png" class="pay-logo" alt="ABA"><div class="pay-info"><h3>ABA Bank</h3><p>Scan with ABA App</p></div><input type="radio" name="payment" value="aba" checked></label>
+  <label class="pay-card"><img src="assets/icons/acleda.png" class="pay-logo" alt="ACLEDA"><div class="pay-info"><h3>ACLEDA Bank</h3><p>Mobile Banking</p></div><input type="radio" name="payment" value="acleda"></label>
+  <label class="pay-card"><img src="assets/icons/khqr.png" class="pay-logo" alt="KHQR"><div class="pay-info"><h3>KHQR</h3><p>Universal QR Payment</p></div><input type="radio" name="payment" value="khqr"></label>
+  <div class="summary-card"><div class="summary-row"><span id="selectedPackage">មិនទាន់ជ្រើសរើស</span><span id="selectedPrice">$0.00</span></div><div class="summary-row"><span>Roblox Username</span><span id="summaryUsername">-</span></div></div>
+  <button id="payNow" class="pay-btn" type="button">PAY NOW</button>
+</section>
+<div id="khqrModal" class="khqr-modal">
+  <div class="khqr-sheet">
+    <button id="closeKhqr" class="close-khqr" type="button">✕</button>
+    <h2>Scan to Pay</h2>
+    <img id="khqrImage" src="assets/icons/aba-qr.jpg" class="khqr-image" alt="Payment QR">
+    <p>សូមស្កេន QR ដើម្បីបង់ប្រាក់</p>
+    <div class="payment-timer">⏱ <span id="paymentCountdown">02:00</span></div>
+    <p id="paymentExpired" style="display:none;color:red;font-weight:bold">ពេលវេលាបង់ប្រាក់បានផុតកំណត់!</p>
+    <p class="roblox-help">សូមផ្ញើវិក្កយបត្របង់ប្រាក់ទៅ Telegram របស់ហាង ដើម្បីឱ្យ Admin ផ្ទៀងផ្ទាត់។</p>
+    <a class="pay-btn roblox-telegram" href="https://t.me/ekenzostore" target="_blank" rel="noopener">ផ្ញើវិក្កយបត្រទៅ Telegram</a>
+  </div>
+</div>
+<footer class="site-footer">© 2026 E-KENZO Roblox Top Up. All Rights Reserved.</footer>
+<script src="script.js"></script>
+</body>
+  </html>
+  
