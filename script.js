@@ -144,7 +144,10 @@ function initBanner() {
   const banner = document.getElementById('banner');
   const slider = document.querySelector('.banner-slider');
 
-  if (!banner || !slider) return;
+  if (!banner || !slider) {
+    console.warn('Banner element not found');
+    return;
+  }
 
   const bannerImages = [
     'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2465',
@@ -152,23 +155,44 @@ function initBanner() {
     'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2466'
   ];
 
-  const dots = [...document.querySelectorAll('.dot')];
+  const dots = Array.from(document.querySelectorAll('.dot'));
   let current = 0;
-  let timer;
+  let timer = null;
   let startX = 0;
+  let changing = false;
+
+  function updateDots() {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
+  }
 
   function showBanner(index) {
-    current = (index + bannerImages.length) % bannerImages.length;
+    if (changing) return;
 
+    const next = (index + bannerImages.length) % bannerImages.length;
+    if (next === current) return;
+
+    changing = true;
     banner.style.opacity = '0';
 
     setTimeout(() => {
+      current = next;
       banner.src = bannerImages[current];
-      banner.style.opacity = '1';
 
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === current);
-      });
+      updateDots();
+
+      banner.onload = () => {
+        banner.style.opacity = '1';
+        changing = false;
+      };
+
+      banner.onerror = () => {
+        console.error('Banner image failed:', banner.src);
+        banner.style.opacity = '1';
+        changing = false;
+      };
     }, 400);
   }
 
@@ -186,12 +210,16 @@ function initBanner() {
     });
   });
 
-  slider.addEventListener('touchstart', e => {
-    startX = e.touches[0].clientX;
+  slider.addEventListener('touchstart', event => {
+    if (event.touches.length) {
+      startX = event.touches[0].clientX;
+    }
   }, { passive: true });
 
-  slider.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - startX;
+  slider.addEventListener('touchend', event => {
+    if (!event.changedTouches.length) return;
+
+    const dx = event.changedTouches[0].clientX - startX;
 
     if (Math.abs(dx) > 45) {
       showBanner(current + (dx < 0 ? 1 : -1));
@@ -200,5 +228,9 @@ function initBanner() {
   }, { passive: true });
 
   banner.src = bannerImages[0];
+  updateDots();
   restartAuto();
 }
+document.addEventListener('DOMContentLoaded', () => {
+  initBanner();
+});
