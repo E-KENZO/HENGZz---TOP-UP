@@ -140,117 +140,65 @@ function beginPayment() {
   if (modal) modal.classList.add('active');
   startPaymentCountdown();
 }
-
 function initBanner() {
   const banner = document.getElementById('banner');
   const slider = document.querySelector('.banner-slider');
+
   if (!banner || !slider) return;
 
-  const sources = [
-    'assets/banners/banner1.png',
-    'assets/banners/banner2.png',
-    'assets/banners/banner3.png'
+  const bannerImages = [
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2465',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2464',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2466'
   ];
+
   const dots = [...document.querySelectorAll('.dot')];
   let current = 0;
-  let isChanging = false;
-  let autoTimer;
-  let touchStartX = 0;
-  let touchStartY = 0;
+  let timer;
+  let startX = 0;
 
-  const updateDots = () => {
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === current);
-      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
-    });
-  };
+  function showBanner(index) {
+    current = (index + bannerImages.length) % bannerImages.length;
 
-  const show = index => {
-    if (isChanging) return;
-    const next = (index + sources.length) % sources.length;
-    if (next === current) return;
-    isChanging = true;
-    banner.classList.add('fade-out');
+    banner.style.opacity = '0';
 
-    window.setTimeout(() => {
-      current = next;
-      banner.src = sources[current];
-      updateDots();
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          banner.classList.remove('fade-out');
-          window.setTimeout(() => { isChanging = false; }, 480);
-        });
+    setTimeout(() => {
+      banner.src = bannerImages[current];
+      banner.style.opacity = '1';
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === current);
       });
-    }, 300);
-  };
+    }, 400);
+  }
 
-  const restartAuto = () => {
-    window.clearInterval(autoTimer);
-    autoTimer = window.setInterval(() => show(current + 1), 5500);
-  };
+  function restartAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      showBanner(current + 1);
+    }, 5000);
+  }
 
   dots.forEach((dot, i) => {
-    dot.setAttribute('role', 'button');
-    dot.setAttribute('tabindex', '0');
-    dot.setAttribute('aria-label', `បង្ហាញរូបទី ${i + 1}`);
-    dot.addEventListener('click', () => { show(i); restartAuto(); });
-    dot.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        show(i);
-        restartAuto();
-      }
+    dot.addEventListener('click', () => {
+      showBanner(i);
+      restartAuto();
     });
   });
 
-  slider.addEventListener('touchstart', event => {
-    if (!event.touches.length) return;
-    touchStartX = event.touches[0].clientX;
-    touchStartY = event.touches[0].clientY;
+  slider.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
   }, { passive: true });
 
-  slider.addEventListener('touchend', event => {
-    if (!event.changedTouches.length) return;
-    const dx = event.changedTouches[0].clientX - touchStartX;
-    const dy = event.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      show(current + (dx < 0 ? 1 : -1));
+  slider.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+
+    if (Math.abs(dx) > 45) {
+      showBanner(current + (dx < 0 ? 1 : -1));
       restartAuto();
     }
   }, { passive: true });
 
-  updateDots();
+  banner.src = bannerImages[0];
   restartAuto();
 }
-
-
-document.addEventListener('DOMContentLoaded', () => {
-  initBanner();
-  document.getElementById('checkPlayerBtn')?.addEventListener('click', lookupRobloxUser);
-  document.getElementById('player-id')?.addEventListener('keydown', event => { if (event.key === 'Enter') lookupRobloxUser(); });
-  document.querySelectorAll('.package-card').forEach(card => card.addEventListener('click', () => selectPackage(card)));
-  document.getElementById('payNow')?.addEventListener('click', beginPayment);
-  document.getElementById('closeKhqr')?.addEventListener('click', closePaymentModal);
-  document.getElementById('khqrModal')?.addEventListener('click', event => { if (event.target.id === 'khqrModal') closePaymentModal(); });
-});const bannerImages = [
-  "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2465",
-  "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2464",
-  "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2466"
-];
-
-let currentBanner = 0;
-
-const banner = document.getElementById("banner");
-
-function changeBanner() {
-  banner.style.opacity = "0";
-
-  setTimeout(() => {
-    currentBanner = (currentBanner + 1) % bannerImages.length;
-    banner.src = bannerImages[currentBanner];
-    banner.style.opacity = "1";
-  }, 400);
-}
-
-setInterval(changeBanner, 5000);
