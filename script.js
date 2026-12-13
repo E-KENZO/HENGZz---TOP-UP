@@ -233,4 +233,24 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('payNow')?.addEventListener('click', beginPayment);
   document.getElementById('closeKhqr')?.addEventListener('click', closePaymentModal);
   document.getElementById('khqrModal')?.addEventListener('click', event => { if (event.target.id === 'khqrModal') closePaymentModal(); });
-});
+});const bannerImages = [
+  "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2465",
+  "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2464",
+  "ដាក់_URL_រូបភាពទី៣"
+];
+
+let currentBanner = 0;
+
+const banner = document.getElementById("banner");
+
+function changeBanner() {
+  banner.style.opacity = "0";
+
+  setTimeout(() => {
+    currentBanner = (currentBanner + 1) % bannerImages.length;
+    banner.src = bannerImages[currentBanner];
+    banner.style.opacity = "1";
+  }, 400);
+}
+
+setInterval(changeBanner, 5000);
