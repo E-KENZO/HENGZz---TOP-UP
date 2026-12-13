@@ -143,20 +143,87 @@ function beginPayment() {
 
 function initBanner() {
   const banner = document.getElementById('banner');
-  if (!banner) return;
-  const sources = ['assets/banners/banner1.png','assets/banners/banner2.png','assets/banners/banner3.png'];
+  const slider = document.querySelector('.banner-slider');
+  if (!banner || !slider) return;
+
+  const sources = [
+    'assets/banners/banner1.png',
+    'assets/banners/banner2.png',
+    'assets/banners/banner3.png'
+  ];
   const dots = [...document.querySelectorAll('.dot')];
   let current = 0;
-  const show = index => {
-    current = (index + sources.length) % sources.length;
-    banner.src = sources[current];
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+  let isChanging = false;
+  let autoTimer;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  const updateDots = () => {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
   };
-  document.querySelector('.banner-arrow.prev')?.addEventListener('click', () => show(current - 1));
-  document.querySelector('.banner-arrow.next')?.addEventListener('click', () => show(current + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
-  setInterval(() => show(current + 1), 6000);
+
+  const show = index => {
+    if (isChanging) return;
+    const next = (index + sources.length) % sources.length;
+    if (next === current) return;
+    isChanging = true;
+    banner.classList.add('fade-out');
+
+    window.setTimeout(() => {
+      current = next;
+      banner.src = sources[current];
+      updateDots();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          banner.classList.remove('fade-out');
+          window.setTimeout(() => { isChanging = false; }, 480);
+        });
+      });
+    }, 300);
+  };
+
+  const restartAuto = () => {
+    window.clearInterval(autoTimer);
+    autoTimer = window.setInterval(() => show(current + 1), 5500);
+  };
+
+  dots.forEach((dot, i) => {
+    dot.setAttribute('role', 'button');
+    dot.setAttribute('tabindex', '0');
+    dot.setAttribute('aria-label', `បង្ហាញរូបទី ${i + 1}`);
+    dot.addEventListener('click', () => { show(i); restartAuto(); });
+    dot.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        show(i);
+        restartAuto();
+      }
+    });
+  });
+
+  slider.addEventListener('touchstart', event => {
+    if (!event.touches.length) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+
+  slider.addEventListener('touchend', event => {
+    if (!event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      show(current + (dx < 0 ? 1 : -1));
+      restartAuto();
+    }
+  }, { passive: true });
+
+  updateDots();
+  restartAuto();
 }
+
 
 document.addEventListener('DOMContentLoaded', () => {
   initBanner();
