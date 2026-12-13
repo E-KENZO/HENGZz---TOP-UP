@@ -1,0 +1,1299 @@
+/* ======================================
+   RESET
+====================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f172a;
+    font-family:Arial,sans-serif;
+    color:#fff;
+}
+
+a{
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ======================================
+   SECTION
+====================================== */
+
+.player-box,
+.package-section,
+.payment-section{
+
+    background:#fff;
+
+    color:#222;
+
+    margin:16px;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.player-box h2,
+.package-section h2,
+.payment-section h2{
+
+    color:#6c2cff;
+
+    margin-bottom:15px;
+}
+
+/* ======================================
+   PLAYER INPUT
+====================================== */
+
+#player-id{
+
+    width:100%;
+
+    height:52px;
+
+    border:2px solid #ddd;
+
+    border-radius:12px;
+
+    padding:0 15px;
+
+    font-size:16px;
+
+    outline:none;
+}
+
+#player-id:focus{
+
+    border-color:#6c2cff;
+}
+
+#checkPlayerBtn{
+
+    width:100%;
+
+    height:52px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#6c2cff;
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:bold;
+}
+/* ======================================
+   PLAYER CARD
+====================================== */
+
+.player-card{
+    display:none;
+    align-items:center;
+    gap:15px;
+
+    margin-top:18px;
+
+    padding:15px;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    animation:fadePlayer .35s ease;
+}
+
+.player-avatar{
+    width:65px;
+    height:65px;
+
+    border-radius:15px;
+
+    object-fit:cover;
+
+    border:2px solid #6c2cff;
+}
+
+.player-detail{
+    flex:1;
+}
+
+.player-detail h2{
+    font-size:18px;
+    color:#111827;
+    margin:0;
+}
+
+.player-detail p{
+    margin-top:5px;
+    color:#666;
+    font-size:14px;
+}
+
+.player-detail span{
+    color:#6c2cff;
+    font-weight:bold;
+}
+
+@keyframes fadePlayer{
+
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ======================================
+   PACKAGE
+====================================== */
+
+.package-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:12px;
+
+    margin-top:18px;
+}
+
+.package-card{
+
+    background:#fff;
+
+    border:2px solid #ececec;
+
+    border-radius:16px;
+
+    padding:12px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.package-card:hover{
+
+    transform:translateY(-4px);
+
+    border-color:#6c2cff;
+}
+
+.package-card.selected{
+
+    border-color:#6c2cff;
+
+    box-shadow:0 0 15px rgba(108,44,255,.25);
+}
+
+.package-card img{
+
+    width:48px;
+
+    height:48px;
+
+    object-fit:contain;
+
+    margin:0 auto 8px;
+}
+
+.package-card h3{
+
+    font-size:13px;
+
+    color:#222;
+
+    margin-bottom:4px;
+}
+
+.package-card p{
+
+    color:#6c2cff;
+
+    font-size:12px;
+
+    font-weight:bold;
+   }
+/* ======================================
+   PAYMENT
+====================================== */
+
+.payment-title{
+    font-size:24px;
+    color:#6c2cff;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.pay-card{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:#fff;
+
+    border:2px solid #e8e8e8;
+
+    border-radius:16px;
+
+    padding:14px 16px;
+
+    margin-bottom:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.pay-card:hover{
+
+    border-color:#6c2cff;
+
+    box-shadow:0 5px 15px rgba(108,44,255,.15);
+}
+
+.pay-card input{
+
+    width:20px;
+
+    height:20px;
+
+    accent-color:#6c2cff;
+}
+
+.pay-logo{
+
+    width:46px;
+
+    height:46px;
+
+    object-fit:contain;
+
+    flex-shrink:0;
+}
+
+.pay-info{
+
+    flex:1;
+}
+
+.pay-info h3{
+
+    margin:0;
+
+    color:#222;
+
+    font-size:17px;
+}
+
+.pay-info p{
+
+    margin-top:4px;
+
+    color:#777;
+
+    font-size:13px;
+}
+
+.summary-card{
+
+    margin-top:20px;
+
+    padding:16px;
+
+    background:#f8f8f8;
+
+    border-radius:16px;
+}
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    color:#222;
+}
+
+.pay-btn{
+
+    width:100%;
+
+    height:56px;
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:linear-gradient(135deg,#6c2cff,#4f46e5);
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.pay-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 20px rgba(108,44,255,.25);
+}
+
+/* ======================================
+   MOBILE
+====================================== */
+
+@media(max-width:480px){
+
+.package-grid{
+
+grid-template-columns:repeat(3,1fr);
+
+gap:10px;
+
+}
+
+.package-card{
+
+padding:10px;
+
+}
+
+.package-card img{
+
+width:42px;
+
+height:42px;
+
+}
+
+.package-card h3{
+
+font-size:12px;
+
+}
+
+.package-card p{
+
+font-size:11px;
+
+}
+
+.pay-card{
+
+padding:12px;
+
+}
+
+.pay-logo{
+
+width:40px;
+
+height:40px;
+
+}
+
+.pay-info h3{
+
+font-size:15px;
+
+}
+
+.pay-info p{
+
+font-size:12px;
+
+}
+
+.pay-btn{
+
+height:52px;
+
+font-size:17px;
+
+}
+
+   }
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:999;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:14px 18px;
+
+    background:linear-gradient(135deg,#6c2cff,#4f46e5);
+
+    border-radius:0 0 22px 22px;
+
+    box-shadow:0 10px 25px rgba(108,44,255,.28);
+
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    width:52px;
+    height:52px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid rgba(255,255,255,.25);
+
+    box-shadow:0 0 15px rgba(255,255,255,.25);
+}
+
+.logo-text h1{
+    font-size:22px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:.6px;
+    margin:0;
+}
+
+.logo-text p{
+    margin-top:3px;
+    font-size:13px;
+    color:rgba(255,255,255,.85);
+}
+
+.menu-btn{
+    width:46px;
+    height:46px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.12);
+
+    transition:.3s;
+
+    cursor:pointer;
+}
+
+.menu-btn:hover{
+    background:rgba(255,255,255,.22);
+}
+
+
+/* SIDE MENU */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    box-sizing: border-box;
+    background: #16213e;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 9999;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+.close-btn{
+    display:block;
+    text-align:right;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.side-menu a{
+    display:block;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+/* =========================
+   BANNER
+========================= */
+.banner{
+    width:94%;
+    margin:20px auto;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 12px 35px rgba(0,0,0,.28);
+    position:relative;
+}
+.banner img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:22px;
+    transition:transform .45s ease;
+}
+
+.banner:hover img{
+    transform:scale(1.03);
+}
+.dots{
+    position:absolute;
+    left:50%;
+    bottom:15px;
+    transform:translateX(-50%);
+
+    display:flex;
+    gap:8px;
+       }
+.dot{
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.5);
+
+    transition:.3s;
+}
+.dot.active{
+    width:28px;
+    border-radius:20px;
+    background:#ffd700;
+}
+/* ===== SMOOTH BANNER TRANSITION ===== */
+.banner img {
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out,
+                transform 0.6s ease-in-out;
+}
+
+.banner img.fade-out {
+    opacity: 0;
+    transform: scale(0.98);
+   
+}
+/* =========================
+   GAME GRID
+========================= */
+
+.games{
+    width:95%;
+    margin:30px auto;
+    padding:25px 18px;
+    background:linear-gradient(180deg,#111827,#0f172a);
+    border-radius:24px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+.games h2{
+    text-align:center;
+    font-size:26px;
+    color:#fff;
+    font-weight:700;
+    margin-bottom:25px;
+    letter-spacing:.5px;
+       }
+.games h2::after{
+    content:"";
+    display:block;
+    width:80px;
+    height:4px;
+    margin:10px auto 0;
+    border-radius:20px;
+    background:linear-gradient(90deg,#7c3aed,#a855f7);
+   }
+.game-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    padding:0 15px;
+}
+.game-card{
+    position:relative;
+    display:block;
+    background:#ffffff;
+    border-radius:22px;
+    padding:12px;
+    text-decoration:none;
+    overflow:hidden;
+
+    border:2px solid transparent;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:all .35s ease;
+}
+.game-card:hover{
+    transform:translateY(-8px);
+
+    border-color:#7c3aed;
+
+    box-shadow:0 18px 40px rgba(124,58,237,.28);
+}
+
+.game-card img{
+    width:100%;
+    aspect-ratio:1/1;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    transition:.35s;
+}
+
+.game-card:hover img{
+    transform:scale(1.05);
+}
+
+.game-card h3{
+    margin-top:12px;
+
+    text-align:center;
+
+    color:#111827;
+
+    font-size:17px;
+
+    font-weight:700;
+}
+
+.game-card::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:5px;
+
+    background:linear-gradient(90deg,#7c3aed,#4f46e5);
+}
+
+/* =========================
+   TELEGRAM
+========================= */
+
+.telegram-float{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 20px rgba(0,136,204,.5);
+    z-index:999;
+}
+
+.telegram-float img{
+    width:38px;
+    height:38px;
+}
+
+.online-dot{
+    position:absolute;
+    top:5px;
+    right:5px;
+    width:12px;
+    height:12px;
+    background:#00d26a;
+    border-radius:50%;
+    border:2px solid #fff;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer{
+    margin-top:40px;
+    background:#111827;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    font-size:14px;
+   }
+/* ==========================
+   FREE FIRE HEADER
+========================== */
+
+.ff-header{
+    position:sticky;
+    top:0;
+    z-index:999;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:16px 18px;
+
+    background:linear-gradient(135deg,#6c2cff,#4f46e5);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.ff-title{
+    font-size:24px;
+    font-weight:900;
+    color:#fff;
+    letter-spacing:2px;
+    margin:0;
+}
+
+.ff-title span{
+    color:#ffd700;
+}
+
+.back-btn,
+.home-btn{
+
+    width:42px;
+    height:42px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#fff;
+
+    background:rgba(255,255,255,.15);
+
+    border-radius:50%;
+
+    transition:.3s;
+}
+
+.back-btn:hover,
+.home-btn:hover{
+
+    background:rgba(255,255,255,.28);
+
+    transform:scale(1.08);
+}
+.home-btn img{
+    width:24px;
+    height:24px;
+    object-fit:contain;
+   }
+/* ===== E-KENZO BEAUTIFUL QR PAYMENT ===== */
+
+.khqr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.khqr-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.khqr-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: 92vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 28px 22px 30px;
+    background: #ffffff;
+    border: 1px solid rgba(108, 44, 255, 0.08);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.2);
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.khqr-modal.active .khqr-sheet {
+    transform: translateY(0);
+}
+
+.khqr-sheet h2 {
+    margin: 12px 0 20px;
+    color: #321078;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* QR CODE */
+
+.khqr-image {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    max-height: 46vh;
+    height: auto;
+    object-fit: contain;
+    margin: 18px auto;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eee8ff;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(49, 16, 120, 0.08);
+}
+
+/* CLOSE BUTTON */
+
+.close-khqr {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f0ebff;
+    color: #321078;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* PAYMENT BUTTON */
+
+.khqr-sheet .pay-btn {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 14px;
+    border-radius: 16px;
+    font-size: 17px;
+}
+
+/* COUNTDOWN TIMER */
+
+.payment-timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 12px;
+    color: #222222;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#paymentCountdown {
+    color: #e53935;
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+}
+
+#paymentExpired {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    background: #fff1f2;
+    color: #dc2626 !important;
+    text-align: center;
+}
+
+@media (max-width: 380px) {
+    .khqr-sheet {
+        padding: 24px 16px 26px;
+    }
+
+    .khqr-sheet h2 {
+        font-size: 22px;
+    }
+
+    .khqr-image {
+        max-width: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .khqr-modal,
+    .khqr-sheet {
+        transition-duration: 0.01ms;
+    }
+}
+/* ===== E-KENZO PLAYER ID LOOK ===== */
+.player-box {
+    background: linear-gradient(145deg, #111638, #171044);
+    color: #fff;
+    border: 1px solid #5425b8;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 28px rgba(76, 29, 149, 0.2);
+}
+
+.player-box > h2 {
+    color: #d8b4fe;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+#player-id {
+    display: block;
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    color: #fff;
+    background: #17143f;
+    border: 2px solid #8655ff;
+    border-radius: 17px;
+    font-size: 17px;
+    outline: none;
+    box-shadow: inset 0 0 14px rgba(124, 58, 237, 0.12);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#player-id::placeholder {
+    color: #aaa3ca;
+}
+
+#player-id:focus {
+    border-color: #c4a3ff;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, .2);
+}
+
+/* ប្រអប់ឈ្មោះដែលបង្ហាញក្រោយឆែកបាន */
+#player-info {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px;
+    background: linear-gradient(135deg, #302078, #191747);
+    border: 1px solid #7544f5;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(91, 33, 182, .22);
+    animation: playerDrop .3s ease-out;
+}
+
+#player-info .player-avatar {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    object-fit: cover;
+    border: 2px solid #a78bfa;
+    border-radius: 16px;
+}
+
+#player-info .player-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+#player-info .player-detail h2,
+#player-info .player-detail h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+#player-info .player-detail p {
+    margin: 0;
+    color: #c4b5fd;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+@keyframes playerDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 380px) {
+    .player-box {
+        padding: 14px;
+        margin: 12px;
+    }
+
+    #player-info {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    #player-info .player-avatar {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+}
+/* ===== E-KENZO QR PAYMENT PREMIUM POLISH ===== */
+
+.khqr-modal {
+    padding: 0;
+    background: rgba(8, 12, 30, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.khqr-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90dvh;
+    padding: 30px 20px 24px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    border-radius: 30px 30px 0 0;
+    box-shadow: 0 -16px 50px rgba(18, 12, 48, 0.22);
+}
+
+.khqr-sheet h2 {
+    margin: 12px 0 22px;
+    color: #321078;
+    font-size: clamp(23px, 6vw, 29px);
+    font-weight: 900;
+    letter-spacing: -0.4px;
+}
+
+.khqr-image {
+    width: 100%;
+    max-width: 340px;
+    max-height: 43dvh;
+    margin: 0 auto 24px;
+    padding: 10px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #eee7ff;
+    border-radius: 24px;
+    box-shadow:
+        0 12px 32px rgba(49, 16, 120, 0.08),
+        0 2px 6px rgba(49, 16, 120, 0.04);
+}
+
+.close-khqr {
+    top: 14px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    background: #f1ebff;
+    border: 1px solid #e5d8ff;
+    color: #4c1d95;
+    font-size: 25px;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.close-khqr:active {
+    transform: scale(.92);
+    background: #e7dcff;
+}
+
+.payment-timer {
+    gap: 10px;
+    margin: 20px 0 10px;
+    color: #34304a;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+#paymentCountdown {
+    padding: 5px 12px;
+    color: #dc3545;
+    background: #fff0f1;
+    border: 1px solid #ffd9dd;
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 380px) {
+    .khqr-sheet {
+        padding: 26px 14px 20px;
+        border-radius: 26px 26px 0 0;
+    }
+
+    .khqr-image {
+        max-width: 300px;
+        max-height: 40dvh;
+        padding: 7px;
+        border-radius: 20px;
+    }
+
+    .close-khqr {
+        top: 10px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+    }
+       }
+   
+/* ===== E-KENZO CLEAN KHQR PAYMENT PANEL ===== */
+
+/* ផ្ទៃខាងក្រោយពេលបើកផ្ទាំងបង់ប្រាក់ */
+.khqr-modal {
+    background: rgba(15, 23, 42, 0.55);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* ដកស៊ុមពណ៌ស្វាយ និងពន្លឺពណ៌ស្វាយខាងក្រៅ */
+.khqr-sheet {
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
+    border-radius: 28px 28px 0 0;
+    padding: 28px 18px 24px;
+}
+
+/* ចំណងជើង */
+.khqr-sheet h2 {
+    color: #321078;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 12px 0 20px;
+}
+
+/* រក្សាផ្ទាំង KHQR ដើម */
+.khqr-image {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    max-height: 46vh;
+    height: auto;
+    object-fit: contain;
+    margin: 12px auto 22px;
+    padding: 0;
+    background: #ffffff;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ប៊ូតុងបិទពណ៌សសាមញ្ញ */
+.close-khqr {
+    background: #f3f4f6;
+    color: #333333;
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+}
+
+/* ម៉ោងរាប់ថយក្រោយ */
+.payment-timer {
+    color: #333333;
+    font-weight: 700;
+    margin: 18px 0 10px;
+}
+
+#paymentCountdown {
+    color: #dc2626;
+    background: #fff1f2;
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* ទូរសព្ទ */
+@media (max-width: 380px) {
+    .khqr-sheet {
+        padding: 24px 14px 20px;
+    }
+
+    .khqr-sheet h2 {
+        font-size: 22px;
+    }
+
+    .khqr-image {
+        max-width: 300px;
+    }
+   }
+/* E-KENZO: prevent normal text selection */
+html,
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Keep form fields usable */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select
