@@ -130,16 +130,37 @@ function closePaymentModal() {
   document.getElementById('khqrModal')?.classList.remove('active');
   clearInterval(paymentTimer);
 }
+
 function beginPayment() {
   if (!verifiedRobloxUser) {
     alert('សូមស្វែងរក និងផ្ទៀងផ្ទាត់ Roblox Username ជាមុនសិន។');
-    document.getElementById('robloxLookup')?.scrollIntoView({ behavior: 'smooth' }); return;
+    document.getElementById('robloxLookup')
+      ?.scrollIntoView({ behavior: 'smooth' });
+    return;
   }
-  if (!selectedRobuxPackage) { alert('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។'); return; }
+
+  if (!selectedRobuxPackage) {
+    alert('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។');
+    return;
+  }
+
   const modal = document.getElementById('khqrModal');
-  if (modal) modal.classList.add('active');
-  startPaymentCountdown();
+  const qrImage = document.getElementById('khqrImage');
+
+  if (qrImage) {
+    qrImage.src = 'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2474';
+
+    qrImage.onerror = () => {
+      alert('មិនអាចបង្ហាញរូប KHQR បានទេ។ សូមពិនិត្យ URL Cloudinary។');
+    };
+  }
+
+  if (modal) {
+    modal.classList.add('active');
+    startPaymentCountdown();
+  }
 }
+
 function initBanner() {
   const banner = document.getElementById('banner');
   const slider = document.querySelector('.banner-slider');
