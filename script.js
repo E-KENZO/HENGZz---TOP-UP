@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });const bannerImages = [
   "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2465",
   "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2464",
-  "ដាក់_URL_រូបភាពទី៣"
+  "https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2466"
 ];
 
 let currentBanner = 0;
