@@ -232,5 +232,42 @@ function initBanner() {
   restartAuto();
 }
 document.addEventListener('DOMContentLoaded', () => {
+
+  // 1. Start Banner
   initBanner();
+
+  // 2. Roblox Username Lookup
+  document.getElementById('checkPlayerBtn')
+    ?.addEventListener('click', lookupRobloxUser);
+
+  document.getElementById('player-id')
+    ?.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        lookupRobloxUser();
+      }
+    });
+
+  // 3. Select Robux Package
+  document.querySelectorAll('.package-card').forEach(card => {
+    card.addEventListener('click', () => {
+      selectPackage(card);
+    });
+  });
+
+  // 4. Open KHQR Payment
+  document.getElementById('payNow')
+    ?.addEventListener('click', beginPayment);
+
+  // 5. Close KHQR
+  document.getElementById('closeKhqr')
+    ?.addEventListener('click', closePaymentModal);
+
+  document.getElementById('khqrModal')
+    ?.addEventListener('click', event => {
+      if (event.target.id === 'khqrModal') {
+        closePaymentModal();
+      }
+    });
+
 });
