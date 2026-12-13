@@ -1298,3 +1298,7 @@ textarea,
 [contenteditable="true"] {
   -webkit-user-select: text;
   user-select
+.banner-slider img {
+  width: 100%;
+  transition: opacity 0.4s ease-in-out;
+}
