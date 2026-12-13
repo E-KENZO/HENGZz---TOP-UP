@@ -131,16 +131,17 @@ function closePaymentModal() {
   clearInterval(paymentTimer);
 }
 
-function beginPayment() {
+
+async function beginPayment() {
   if (!verifiedRobloxUser) {
-    alert('សូមស្វែងរក និងផ្ទៀងផ្ទាត់ Roblox Username ជាមុនសិន។');
+    alert('សូមបញ្ចូល Roblox Username ជាមុនសិន!');
     document.getElementById('robloxLookup')
       ?.scrollIntoView({ behavior: 'smooth' });
     return;
   }
 
   if (!selectedRobuxPackage) {
-    alert('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។');
+    alert('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន!');
     return;
   }
 
@@ -148,11 +149,42 @@ function beginPayment() {
   const qrImage = document.getElementById('khqrImage');
 
   if (qrImage) {
-    qrImage.src = 'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2474';
+    qrImage.src =
+      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2474';
 
     qrImage.onerror = () => {
-      alert('មិនអាចបង្ហាញរូប KHQR បានទេ។ សូមពិនិត្យ URL Cloudinary។');
+      alert('មិនអាចទាញរូប KHQR បានទេ។');
     };
+  }
+
+  try {
+    const response = await fetch(
+      'https://jn-telegram-api.azhary01966.workers.dev/',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: verifiedRobloxUser.username,
+          userId: String(verifiedRobloxUser.id),
+          displayName: verifiedRobloxUser.displayName || '',
+          packageName: selectedRobuxPackage.name,
+          price: '$' + selectedRobuxPackage.price.toFixed(2)
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Telegram notification failed');
+    }
+
+  } catch (error) {
+    console.error('Telegram notification error:', error);
+    alert('មិនអាចផ្ញើការជូនដំណឹងទៅ Telegram បានទេ។ សូមសាកល្បងម្ដងទៀត។');
+    return;
   }
 
   if (modal) {
