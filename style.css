@@ -1302,3 +1302,25 @@ textarea,
   width: 100%;
   transition: opacity 0.4s ease-in-out;
 }
+/* TONNY STORE - Clear Ocean Blue */
+html,
+body {
+  min-height: 100%;
+  background: linear-gradient(
+    135deg,
+    #001F54 0%,
+    #034EA2 35%,
+    #087CCB 65%,
+    #00A6E8 100%
+  ) !important;
+  background-attachment: fixed !important;
+}
+
+main,
+section,
+.container,
+.page,
+.content {
+  background-color: transparent !important;
+}
+   
