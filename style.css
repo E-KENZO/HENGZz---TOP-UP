@@ -9,18 +9,8 @@
 }
 
 body{
-    background:#0f172a;
-    font-family:Arial,sans-serif;
-    color:#fff;
-}
-
-a{
-    text-decoration:none;
-}
-
-img{
-    max-width:100%;
-    display:block;
+    background: url("YOUR_IMAGE_URL") center center/cover no-repeat fixed;
+    min-height: 100vh;
 }
 
 /* ======================================
@@ -1444,3 +1434,24 @@ body {
     background: #002B5B !important;
 }
    
+.snow{
+    position:fixed;
+    top:-10px;
+    width:6px;
+    height:6px;
+    background:#fff;
+    border-radius:50%;
+    pointer-events:none;
+    opacity:.9;
+    animation:snowFall linear infinite;
+    z-index:9999;
+}
+
+@keyframes snowFall{
+    0%{
+        transform:translateY(-10px);
+    }
+    100%{
+        transform:translateY(110vh);
+    }
+}
