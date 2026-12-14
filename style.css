@@ -8,10 +8,7 @@
     box-sizing:border-box;
 }
 
-body{
-    background: url("YOUR_IMAGE_URL") center center/cover no-repeat fixed;
-    min-height: 100vh;
-}
+
 
 /* ======================================
    SECTION
