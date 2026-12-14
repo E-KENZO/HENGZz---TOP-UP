@@ -1324,3 +1324,31 @@ section,
   background-color: transparent !important;
 }
    
+/* TONNY STORE - FORCE OCEAN BLUE BACKGROUND */
+
+html,
+body,
+#app,
+#root,
+main,
+.main-content,
+.page,
+.home-page,
+.roblox-page {
+  background: linear-gradient(
+    135deg,
+    #003B8E 0%,
+    #0066CC 50%,
+    #00A6FF 100%
+  ) !important;
+
+  background-attachment: fixed !important;
+}
+
+/* Remove old solid backgrounds from page wrappers */
+.main-container,
+.content-wrapper,
+.page-container {
+  background-color: transparent !important;
+}
+   
