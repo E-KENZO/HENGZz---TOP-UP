@@ -1352,3 +1352,95 @@ main,
   background-color: transparent !important;
 }
    
+/* =====================================
+   TONNY STORE - BLUE OCEAN THEME
+   ===================================== */
+
+/* Main background */
+html,
+body {
+    background: linear-gradient(
+        135deg,
+        #001B44 0%,
+        #003B82 45%,
+        #006BB6 100%
+    ) !important;
+    background-attachment: fixed !important;
+}
+
+/* Header */
+.header,
+.ff-header {
+    background: linear-gradient(
+        135deg,
+        #003B82,
+        #0077CC
+    ) !important;
+    box-shadow: 0 8px 25px rgba(0, 80, 180, 0.3) !important;
+}
+
+/* Game section */
+.games {
+    background: linear-gradient(
+        145deg,
+        #003B82,
+        #005BAA
+    ) !important;
+}
+
+/* Roblox player section */
+.player-box {
+    background: linear-gradient(
+        145deg,
+        #003B82,
+        #006BB6
+    ) !important;
+    border-color: #38BDF8 !important;
+}
+
+/* Player information */
+#player-info {
+    background: linear-gradient(
+        135deg,
+        #075985,
+        #0369A1
+    ) !important;
+    border-color: #38BDF8 !important;
+}
+
+/* Titles */
+.player-box > h2,
+.payment-title {
+    color: #38BDF8 !important;
+}
+
+/* Purple buttons to ocean blue */
+#checkPlayerBtn,
+.pay-btn {
+    background: linear-gradient(
+        135deg,
+        #0077CC,
+        #00A6E8
+    ) !important;
+}
+
+/* Purple highlights to blue */
+.player-avatar,
+#player-id:focus {
+    border-color: #38BDF8 !important;
+}
+
+.package-card.selected {
+    border-color: #0284C7 !important;
+    box-shadow: 0 0 15px rgba(0, 166, 232, 0.3) !important;
+}
+
+.package-card:hover {
+    border-color: #0284C7 !important;
+}
+
+/* Footer */
+.site-footer {
+    background: #002B5B !important;
+}
+   
