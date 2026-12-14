@@ -126,10 +126,47 @@ function startPaymentCountdown() {
   };
   tick(); paymentTimer = setInterval(tick, 1000);
 }
+let orderCheckTimer = null;
+
 function closePaymentModal() {
   document.getElementById('khqrModal')?.classList.remove('active');
   clearInterval(paymentTimer);
+  clearInterval(orderCheckTimer);
 }
+
+function checkOrderStatus(orderId) {
+  clearInterval(orderCheckTimer);
+
+  const check = async () => {
+    try {
+      const response = await fetch(
+        'https://jn-telegram-api.azhary01966.workers.dev/status?id=' +
+        encodeURIComponent(orderId),
+        { cache: 'no-store' }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) return;
+
+      if (result.status === 'approved') {
+        closePaymentModal();
+        alert('✅ ការបញ្ជាទិញរបស់អ្នកត្រូវបានអនុម័តជោគជ័យ!');
+      }
+
+      if (result.status === 'cancelled') {
+        closePaymentModal();
+        alert('❌ ការបញ្ជាទិញនេះត្រូវបានបោះបង់។ សូមទាក់ទង Admin។');
+      }
+    } catch (error) {
+      console.error('Order status check error:', error);
+    }
+  };
+
+  check();
+  orderCheckTimer = setInterval(check, 3000);
+}
+
 
 
 async function beginPayment() {
@@ -177,21 +214,22 @@ async function beginPayment() {
 
     const result = await response.json();
 
-    if (!response.ok || !result.success) {
+    if (!response.ok || !result.success || !result.orderId) {
       throw new Error(result.message || 'Telegram notification failed');
+    }
+
+    if (modal) {
+      modal.classList.add('active');
+      startPaymentCountdown();
+      checkOrderStatus(result.orderId);
     }
 
   } catch (error) {
     console.error('Telegram notification error:', error);
     alert('មិនអាចផ្ញើការជូនដំណឹងទៅ Telegram បានទេ។ សូមសាកល្បងម្ដងទៀត។');
-    return;
-  }
-
-  if (modal) {
-    modal.classList.add('active');
-    startPaymentCountdown();
   }
 }
+
 
 function initBanner() {
   const banner = document.getElementById('banner');
