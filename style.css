@@ -7,20 +7,53 @@
     padding:0;
     box-sizing:border-box;
 }
-
 body{
-    background:#0f172a;
     font-family:Arial,sans-serif;
+    background:#071a2f;
     color:#fff;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
 }
 
-a{
-    text-decoration:none;
+/* ===== Background URL ===== */
+/* ដាក់ URL របស់អ្នកត្រង់នេះ */
+:root{
+    --background-image:url("");
 }
 
-img{
-    max-width:100%;
-    display:block;
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(rgba(7,26,47,.55),rgba(7,26,47,.55)),
+        var(--background-image) center center/cover no-repeat;
+    z-index:-2;
+}
+
+/* ===== Snow ===== */
+
+.snow{
+    position:fixed;
+    top:-10px;
+    width:6px;
+    height:6px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.9;
+    pointer-events:none;
+    animation:snowFall linear infinite;
+    z-index:9999;
+}
+
+@keyframes snowFall{
+    from{
+        transform:translateY(-10px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
 }
 
 /* ======================================
