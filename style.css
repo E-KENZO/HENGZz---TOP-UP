@@ -1,6 +1,6 @@
-/* ======================================
-   RESET
-====================================== */
+/* ==========================================
+   PART 1 - RESET + BACKGROUND + SNOW
+========================================== */
 
 *{
     margin:0;
@@ -8,445 +8,66 @@
     box-sizing:border-box;
 }
 
-
-
-/* ======================================
-   SECTION
-====================================== */
-
-.player-box,
-.package-section,
-.payment-section{
-
-    background:#fff;
-
-    color:#222;
-
-    margin:16px;
-
-    padding:18px;
-
-    border-radius:20px;
-
-    box-shadow:0 8px 25px rgba(0,0,0,.08);
+html{
+    scroll-behavior:smooth;
 }
 
-.player-box h2,
-.package-section h2,
-.payment-section h2{
-
-    color:#6c2cff;
-
-    margin-bottom:15px;
-}
-
-/* ======================================
-   PLAYER INPUT
-====================================== */
-
-#player-id{
-
-    width:100%;
-
-    height:52px;
-
-    border:2px solid #ddd;
-
-    border-radius:12px;
-
-    padding:0 15px;
-
-    font-size:16px;
-
-    outline:none;
-}
-
-#player-id:focus{
-
-    border-color:#6c2cff;
-}
-
-#checkPlayerBtn{
-
-    width:100%;
-
-    height:52px;
-
-    margin-top:15px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#6c2cff;
-
+body{
+    font-family:Arial,sans-serif;
+    background:#071a2f;
     color:#fff;
-
-    font-size:16px;
-
-    font-weight:bold;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
 }
-/* ======================================
-   PLAYER CARD
-====================================== */
 
-.player-card{
-    display:none;
-    align-items:center;
-    gap:15px;
+/* ===== Background URL ===== */
+/* ដាក់ URL របស់អ្នកត្រង់នេះ */
+:root{
+    --background-image:url("");
+}
 
-    margin-top:18px;
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(rgba(7,26,47,.55),rgba(7,26,47,.55)),
+        var(--background-image) center center/cover no-repeat;
+    z-index:-2;
+}
 
-    padding:15px;
+/* ===== Snow ===== */
 
+.snow{
+    position:fixed;
+    top:-10px;
+    width:6px;
+    height:6px;
     background:#fff;
-
-    border-radius:18px;
-
-    box-shadow:0 8px 25px rgba(0,0,0,.08);
-
-    animation:fadePlayer .35s ease;
+    border-radius:50%;
+    opacity:.9;
+    pointer-events:none;
+    animation:snowFall linear infinite;
+    z-index:9999;
 }
 
-.player-avatar{
-    width:65px;
-    height:65px;
-
-    border-radius:15px;
-
-    object-fit:cover;
-
-    border:2px solid #6c2cff;
-}
-
-.player-detail{
-    flex:1;
-}
-
-.player-detail h2{
-    font-size:18px;
-    color:#111827;
-    margin:0;
-}
-
-.player-detail p{
-    margin-top:5px;
-    color:#666;
-    font-size:14px;
-}
-
-.player-detail span{
-    color:#6c2cff;
-    font-weight:bold;
-}
-
-@keyframes fadePlayer{
-
+@keyframes snowFall{
     from{
-        opacity:0;
         transform:translateY(-10px);
     }
-
     to{
-        opacity:1;
-        transform:translateY(0);
+        transform:translateY(110vh);
     }
 }
-
-/* ======================================
-   PACKAGE
-====================================== */
-
-.package-grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(3,1fr);
-
-    gap:12px;
-
-    margin-top:18px;
-}
-
-.package-card{
-
-    background:#fff;
-
-    border:2px solid #ececec;
-
-    border-radius:16px;
-
-    padding:12px;
-
-    text-align:center;
-
-    cursor:pointer;
-
-    transition:.25s;
-}
-
-.package-card:hover{
-
-    transform:translateY(-4px);
-
-    border-color:#6c2cff;
-}
-
-.package-card.selected{
-
-    border-color:#6c2cff;
-
-    box-shadow:0 0 15px rgba(108,44,255,.25);
-}
-
-.package-card img{
-
-    width:48px;
-
-    height:48px;
-
-    object-fit:contain;
-
-    margin:0 auto 8px;
-}
-
-.package-card h3{
-
-    font-size:13px;
-
-    color:#222;
-
-    margin-bottom:4px;
-}
-
-.package-card p{
-
-    color:#6c2cff;
-
-    font-size:12px;
-
-    font-weight:bold;
-   }
-/* ======================================
-   PAYMENT
-====================================== */
-
-.payment-title{
-    font-size:24px;
-    color:#6c2cff;
-    font-weight:700;
-    margin-bottom:18px;
-}
-
-.pay-card{
-    display:flex;
-    align-items:center;
-    gap:15px;
-
-    background:#fff;
-
-    border:2px solid #e8e8e8;
-
-    border-radius:16px;
-
-    padding:14px 16px;
-
-    margin-bottom:14px;
-
-    cursor:pointer;
-
-    transition:.25s;
-}
-
-.pay-card:hover{
-
-    border-color:#6c2cff;
-
-    box-shadow:0 5px 15px rgba(108,44,255,.15);
-}
-
-.pay-card input{
-
-    width:20px;
-
-    height:20px;
-
-    accent-color:#6c2cff;
-}
-
-.pay-logo{
-
-    width:46px;
-
-    height:46px;
-
-    object-fit:contain;
-
-    flex-shrink:0;
-}
-
-.pay-info{
-
-    flex:1;
-}
-
-.pay-info h3{
-
-    margin:0;
-
-    color:#222;
-
-    font-size:17px;
-}
-
-.pay-info p{
-
-    margin-top:4px;
-
-    color:#777;
-
-    font-size:13px;
-}
-
-.summary-card{
-
-    margin-top:20px;
-
-    padding:16px;
-
-    background:#f8f8f8;
-
-    border-radius:16px;
-}
-
-.summary-row{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    font-size:17px;
-
-    font-weight:bold;
-
-    color:#222;
-}
-
-.pay-btn{
-
-    width:100%;
-
-    height:56px;
-
-    margin-top:20px;
-
-    border:none;
-
-    border-radius:16px;
-
-    background:linear-gradient(135deg,#6c2cff,#4f46e5);
-
-    color:#fff;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-    transition:.3s;
-}
-
-.pay-btn:hover{
-
-    transform:translateY(-2px);
-
-    box-shadow:0 10px 20px rgba(108,44,255,.25);
-}
-
-/* ======================================
-   MOBILE
-====================================== */
-
-@media(max-width:480px){
-
-.package-grid{
-
-grid-template-columns:repeat(3,1fr);
-
-gap:10px;
-
-}
-
-.package-card{
-
-padding:10px;
-
-}
-
-.package-card img{
-
-width:42px;
-
-height:42px;
-
-}
-
-.package-card h3{
-
-font-size:12px;
-
-}
-
-.package-card p{
-
-font-size:11px;
-
-}
-
-.pay-card{
-
-padding:12px;
-
-}
-
-.pay-logo{
-
-width:40px;
-
-height:40px;
-
-}
-
-.pay-info h3{
-
-font-size:15px;
-
-}
-
-.pay-info p{
-
-font-size:12px;
-
-}
-
-.pay-btn{
-
-height:52px;
-
-font-size:17px;
-
-}
-
-   }
-/* =========================
-   HEADER
-========================= */
+/* ==========================================
+   PART 2 - HEADER + MENU
+========================================== */
 
 .header{
     position:sticky;
     top:0;
-    z-index:999;
+    z-index:1000;
 
     display:flex;
     justify-content:space-between;
@@ -454,13 +75,8 @@ font-size:17px;
 
     padding:14px 18px;
 
-    background:linear-gradient(135deg,#6c2cff,#4f46e5);
-
-    border-radius:0 0 22px 22px;
-
-    box-shadow:0 10px 25px rgba(108,44,255,.28);
-
-    backdrop-filter:blur(12px);
+    background:rgba(10,20,40,.92);
+    backdrop-filter:blur(10px);
 }
 
 .logo{
@@ -472,29 +88,23 @@ font-size:17px;
 .logo img{
     width:52px;
     height:52px;
-
     border-radius:50%;
-
     object-fit:cover;
-
-    border:3px solid rgba(255,255,255,.25);
-
-    box-shadow:0 0 15px rgba(255,255,255,.25);
 }
 
 .logo-text h1{
     font-size:22px;
-    font-weight:800;
     color:#fff;
-    letter-spacing:.6px;
     margin:0;
 }
 
 .logo-text p{
     margin-top:3px;
     font-size:13px;
-    color:rgba(255,255,255,.85);
+    color:#d8d8d8;
 }
+
+/* ===== MENU BUTTON ===== */
 
 .menu-btn{
     width:46px;
@@ -505,950 +115,586 @@ font-size:17px;
     align-items:center;
 
     border:none;
+    border-radius:12px;
 
-    border-radius:14px;
-
-    background:rgba(255,255,255,.12);
-
-    transition:.3s;
+    background:#1d4ed8;
 
     cursor:pointer;
 }
 
-.menu-btn:hover{
-    background:rgba(255,255,255,.22);
+.menu-btn img{
+    width:24px;
+    height:24px;
+    object-fit:contain;
 }
 
+/* ===== SIDE MENU ===== */
 
-/* SIDE MENU */
-.side-menu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 280px;
-    height: 100vh;
-    box-sizing: border-box;
-    background: #16213e;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    z-index: 9999;
-    padding: 20px;
-    overflow-y: auto;
+.side-menu{
+    position:fixed;
+    top:0;
+    left:-280px;
+
+    width:280px;
+    height:100vh;
+
+    background:#0f2341;
+
+    transition:.3s;
+
+    z-index:3000;
+
+    padding:20px;
 }
 
-.side-menu.active {
-    transform: translateX(0);
+.side-menu.active{
+    left:0;
 }
 
 .close-btn{
     display:block;
     text-align:right;
-    font-size:28px;
+    font-size:30px;
+    color:#fff;
+    text-decoration:none;
     margin-bottom:20px;
 }
 
 .side-menu a{
     display:block;
     padding:14px 0;
-    border-bottom:1px solid rgba(255,255,255,.1);
+
+    color:#fff;
+
+    text-decoration:none;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
 }
 
-/* =========================
-   BANNER
-========================= */
+.side-menu a:hover{
+    color:#4da3ff;
+}
+/* ==========================================
+   PART 3 - BANNER
+========================================== */
+
 .banner{
     width:94%;
     margin:20px auto;
     border-radius:22px;
     overflow:hidden;
-    box-shadow:0 12px 35px rgba(0,0,0,.28);
     position:relative;
+    box-shadow:0 12px 35px rgba(0,0,0,.25);
 }
+
 .banner-slider{
-    position:relative;
     width:100%;
     overflow:hidden;
-    border-radius:22px;
-    touch-action:pan-y;
-    user-select:none;
-    -webkit-user-select:none;
 }
+
 .banner img{
-    display:block;
     width:100%;
     height:190px;
+    display:block;
     object-fit:cover;
     border-radius:22px;
-    opacity:1;
-    transform:scale(1);
-    transition:opacity .45s ease-in-out, transform .65s ease-in-out;
-    -webkit-user-drag:none;
+    transition:opacity .4s ease;
 }
-.banner img.fade-out{
-    opacity:0;
-    transform:scale(1.015);
-}
+
 .dots{
     position:absolute;
-    left:50%;
     bottom:15px;
+    left:50%;
     transform:translateX(-50%);
-
     display:flex;
     gap:8px;
-       }
+}
+
 .dot{
     width:10px;
     height:10px;
-
     border-radius:50%;
-
     background:rgba(255,255,255,.5);
-
     transition:.3s;
 }
+
 .dot.active{
     width:28px;
     border-radius:20px;
     background:#ffd700;
 }
-/* =========================
-   GAME GRID
-========================= */
+/* ==========================================
+   PART 4 - GAME CARD
+========================================== */
 
 .games{
     width:95%;
     margin:30px auto;
-    padding:25px 18px;
-    background:linear-gradient(180deg,#111827,#0f172a);
+    padding:22px 18px;
+    background:rgba(17,24,39,.92);
     border-radius:24px;
-    box-shadow:0 15px 40px rgba(0,0,0,.25);
 }
+
 .games h2{
     text-align:center;
-    font-size:26px;
     color:#fff;
-    font-weight:700;
+    font-size:26px;
     margin-bottom:25px;
-    letter-spacing:.5px;
-       }
-.games h2::after{
-    content:"";
-    display:block;
-    width:80px;
-    height:4px;
-    margin:10px auto 0;
-    border-radius:20px;
-    background:linear-gradient(90deg,#7c3aed,#a855f7);
-   }
+}
+
 .game-grid{
     display:grid;
     grid-template-columns:repeat(2,1fr);
     gap:18px;
-    padding:0 15px;
 }
+
 .game-card{
-    position:relative;
     display:block;
-    background:#ffffff;
-    border-radius:22px;
-    padding:12px;
     text-decoration:none;
+    background:#fff;
+    border-radius:18px;
+    padding:12px;
+    transition:.3s;
     overflow:hidden;
-
-    border:2px solid transparent;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-
-    transition:all .35s ease;
 }
+
 .game-card:hover{
-    transform:translateY(-8px);
-
-    border-color:#7c3aed;
-
-    box-shadow:0 18px 40px rgba(124,58,237,.28);
+    transform:translateY(-6px);
 }
 
 .game-card img{
     width:100%;
     aspect-ratio:1/1;
-
     object-fit:cover;
-
-    border-radius:18px;
-
-    transition:.35s;
-}
-
-.game-card:hover img{
-    transform:scale(1.05);
+    border-radius:14px;
 }
 
 .game-card h3{
     margin-top:12px;
-
     text-align:center;
-
     color:#111827;
-
     font-size:17px;
-
     font-weight:700;
 }
 
-.game-card::before{
-    content:"";
+@media(max-width:600px){
 
-    position:absolute;
-
-    top:0;
-    left:0;
-
-    width:100%;
-    height:5px;
-
-    background:linear-gradient(90deg,#7c3aed,#4f46e5);
+.game-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
 }
 
-/* =========================
-   TELEGRAM
-========================= */
+.banner img{
+    height:170px;
+}
+
+}
+/* ==========================================
+   PART 5 - PLAYER SECTION
+========================================== */
+
+.player-box{
+    width:95%;
+    margin:20px auto;
+    padding:20px;
+    background:#0f172a;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.player-box h2{
+    color:#fff;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+#player-id{
+    width:100%;
+    height:55px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    padding:0 16px;
+    font-size:16px;
+    background:#1e293b;
+    color:#fff;
+    transition:.3s;
+}
+
+#player-id:focus{
+    border:2px solid #3b82f6;
+}
+
+#checkPlayerBtn{
+    width:100%;
+    height:52px;
+    margin-top:15px;
+    border:none;
+    border-radius:14px;
+    background:#2563eb;
+    color:#fff;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#checkPlayerBtn:hover{
+    background:#1d4ed8;
+}
+
+#player-info{
+    display:none;
+    margin-top:18px;
+    background:#16213
+   /* ==========================================
+   PART 6 - ROBLOX PACKAGE + PAYMENT
+========================================== */
+
+/* Player Info */
+
+.player-info{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:18px;
+    padding:16px;
+    border-radius:18px;
+    background:#182948;
+}
+
+.player-avatar{
+    width:72px;
+    height:72px;
+    border-radius:15px;
+    object-fit:cover;
+}
+
+.player-detail h3{
+    color:#fff;
+    font-size:18px;
+    margin-bottom:5px;
+}
+
+.player-detail p{
+    color:#d7d7d7;
+    font-size:14px;
+    margin:4px 0;
+}
+
+/* Package */
+
+.package-section{
+    width:95%;
+    margin:25px auto;
+}
+
+.package-section h2{
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.roblox-help{
+    text-align:center;
+    color:#d5d5d5;
+    margin-bottom:20px;
+}
+
+.package-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.package-card{
+    background:#ffffff;
+    border:none;
+    border-radius:18px;
+    padding:15px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.package-card:hover{
+    transform:translateY(-5px);
+}
+
+.package-card.active{
+    background:#2563eb;
+    color:#fff;
+}
+
+.package-card img{
+    width:55px;
+    height:55px;
+    object-fit:contain;
+}
+
+.package-card h3{
+    color:#111827;
+    margin-top:10px;
+}
+
+.package-card.active h3,
+.package-card.active p{
+    color:#fff;
+}
+
+/* Payment */
+
+.payment-section{
+    width:95%;
+    margin:30px auto;
+    background:#111827;
+    border-radius:22px;
+    padding:22px;
+}
+
+.payment-title{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.pay-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+
+    background:#1e293b;
+
+    border-radius:18px;
+
+    padding:14px 18px;
+
+    margin-bottom:12px;
+
+    cursor:pointer;
+}
+
+.pay-logo{
+    width:50px;
+    height:50px;
+    object-fit:contain;
+}
+
+.pay-info{
+    flex:1;
+}
+
+.pay-info h3{
+    color:#fff;
+    font-size:17px;
+}
+
+.pay-info p{
+    color:#d6d6d6;
+    font-size:13px;
+}
+
+/* Summary */
+
+.summary-card{
+    margin-top:20px;
+    background:#16213e;
+    border-radius:16px;
+    padding:16px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+    color:#fff;
+}
+
+/* Button */
+
+.pay
+/* ==========================================
+   PART 7 - FOOTER + FLOATING BUTTON
+========================================== */
+
+footer{
+    width:100%;
+    margin-top:40px;
+    padding:25px 20px;
+    text-align:center;
+    background:#081627;
+    color:#d1d5db;
+}
+
+footer h3{
+    color:#fff;
+    margin-bottom:10px;
+}
+
+footer p{
+    font-size:14px;
+    line-height:1.7;
+}
 
 .telegram-float{
     position:fixed;
     right:20px;
     bottom:20px;
-    width:65px;
-    height:65px;
+    width:60px;
+    height:60px;
     border-radius:50%;
-    background:#fff;
+    background:#229ED9;
     display:flex;
     justify-content:center;
     align-items:center;
-    box-shadow:0 0 20px rgba(0,136,204,.5);
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
     z-index:999;
-}
-
-.telegram-float img{
-    width:38px;
-    height:38px;
-}
-
-.online-dot{
-    position:absolute;
-    top:5px;
-    right:5px;
-    width:12px;
-    height:12px;
-    background:#00d26a;
-    border-radius:50%;
-    border:2px solid #fff;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-.site-footer{
-    margin-top:40px;
-    background:#111827;
-    color:#fff;
-    text-align:center;
-    padding:20px;
-    font-size:14px;
-   }
-/* ==========================
-   FREE FIRE HEADER
-========================== */
-
-.ff-header{
-    position:sticky;
-    top:0;
-    z-index:999;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    padding:16px 18px;
-
-    background:linear-gradient(135deg,#6c2cff,#4f46e5);
-
-    box-shadow:0 10px 30px rgba(0,0,0,.25);
-}
-
-.ff-title{
-    font-size:24px;
-    font-weight:900;
-    color:#fff;
-    letter-spacing:2px;
-    margin:0;
-}
-
-.ff-title span{
-    color:#ffd700;
-}
-
-.back-btn,
-.home-btn{
-
-    width:42px;
-    height:42px;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    text-decoration:none;
-
-    color:#fff;
-
-    background:rgba(255,255,255,.15);
-
-    border-radius:50%;
-
     transition:.3s;
 }
 
-.back-btn:hover,
-.home-btn:hover{
-
-    background:rgba(255,255,255,.28);
-
+.telegram-float:hover{
     transform:scale(1.08);
 }
-.home-btn img{
-    width:24px;
-    height:24px;
-    object-fit:contain;
-   }
-/* ===== E-KENZO BEAUTIFUL QR PAYMENT ===== */
 
-.khqr-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    padding: 0;
-    background: rgba(15, 23, 42, 0.58);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+.telegram-float img{
+    width:32px;
+    height:32px;
 }
 
-.khqr-modal.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+.fade-in{
+    animation:fadeIn .5s ease;
 }
 
-.khqr-sheet {
-    position: relative;
-    width: 100%;
-    max-width: 430px;
-    max-height: 92vh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    box-sizing: border-box;
-    padding: 28px 22px 30px;
-    background: #ffffff;
-    border: 1px solid rgba(108, 44, 255, 0.08);
-    border-radius: 28px 28px 0 0;
-    box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.2);
-    text-align: center;
-    transform: translateY(100%);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.khqr-modal.active .khqr-sheet {
-    transform: translateY(0);
-}
-
-.khqr-sheet h2 {
-    margin: 12px 0 20px;
-    color: #321078;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-}
-
-/* QR CODE */
-
-.khqr-image {
-    display: block;
-    width: 100%;
-    max-width: 320px;
-    max-height: 46vh;
-    height: auto;
-    object-fit: contain;
-    margin: 18px auto;
-    padding: 12px;
-    box-sizing: border-box;
-    background: #ffffff;
-    border: 1px solid #eee8ff;
-    border-radius: 20px;
-    box-shadow: 0 8px 24px rgba(49, 16, 120, 0.08);
-}
-
-/* CLOSE BUTTON */
-
-.close-khqr {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: none;
-    border-radius: 50%;
-    background: #f0ebff;
-    color: #321078;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-/* PAYMENT BUTTON */
-
-.khqr-sheet .pay-btn {
-    width: 100%;
-    min-height: 54px;
-    margin-top: 14px;
-    border-radius: 16px;
-    font-size: 17px;
-}
-
-/* COUNTDOWN TIMER */
-
-.payment-timer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 20px 0 12px;
-    color: #222222;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-#paymentCountdown {
-    color: #e53935;
-    font-size: 22px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 1px;
-}
-
-#paymentExpired {
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 12px;
-    background: #fff1f2;
-    color: #dc2626 !important;
-    text-align: center;
-}
-
-@media (max-width: 380px) {
-    .khqr-sheet {
-        padding: 24px 16px 26px;
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
     }
-
-    .khqr-sheet h2 {
-        font-size: 22px;
-    }
-
-    .khqr-image {
-        max-width: 280px;
+    to{
+        opacity:1;
+        transform:translateY(0);
     }
 }
+/* ==========================================
+   PART 8 - RESPONSIVE + FINAL
+========================================== */
 
-@media (prefers-reduced-motion: reduce) {
-    .khqr-modal,
-    .khqr-sheet {
-        transition-duration: 0.01ms;
-    }
-}
-/* ===== E-KENZO PLAYER ID LOOK ===== */
-.player-box {
-    background: linear-gradient(145deg, #111638, #171044);
-    color: #fff;
-    border: 1px solid #5425b8;
-    border-radius: 22px;
-    padding: 20px;
-    box-shadow: 0 8px 28px rgba(76, 29, 149, 0.2);
+img{
+    max-width:100%;
+    display:block;
 }
 
-.player-box > h2 {
-    color: #d8b4fe;
-    font-size: 23px;
-    font-weight: 800;
-    margin-bottom: 16px;
+button{
+    font-family:inherit;
 }
 
-#player-id {
-    display: block;
-    width: 100%;
-    height: 56px;
-    padding: 0 16px;
-    color: #fff;
-    background: #17143f;
-    border: 2px solid #8655ff;
-    border-radius: 17px;
-    font-size: 17px;
-    outline: none;
-    box-shadow: inset 0 0 14px rgba(124, 58, 237, 0.12);
-    transition: border-color .2s, box-shadow .2s;
+a{
+    color:inherit;
 }
 
-#player-id::placeholder {
-    color: #aaa3ca;
+::-webkit-scrollbar{
+    width:8px;
 }
 
-#player-id:focus {
-    border-color: #c4a3ff;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, .2);
+::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:20px;
 }
 
-/* ប្រអប់ឈ្មោះដែលបង្ហាញក្រោយឆែកបាន */
-#player-info {
-    display: none;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    margin-top: 16px;
-    padding: 16px;
-    background: linear-gradient(135deg, #302078, #191747);
-    border: 1px solid #7544f5;
-    border-radius: 20px;
-    box-shadow: 0 8px 22px rgba(91, 33, 182, .22);
-    animation: playerDrop .3s ease-out;
+::-webkit-scrollbar-track{
+    background:#0b1220;
 }
 
-#player-info .player-avatar {
-    width: 62px;
-    height: 62px;
-    flex: 0 0 62px;
-    object-fit: cover;
-    border: 2px solid #a78bfa;
-    border-radius: 16px;
+/* Tablet */
+
+@media(max-width:992px){
+
+.logo-text h1{
+    font-size:20px;
 }
 
-#player-info .player-detail {
-    flex: 1;
-    min-width: 0;
+.banner img{
+    height:180px;
 }
 
-#player-info .player-detail h2,
-#player-info .player-detail h3 {
-    margin: 0 0 7px;
-    color: #fff;
-    font-size: 17px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
+.package-grid{
+    grid-template-columns:repeat(2,1fr);
 }
 
-#player-info .player-detail p {
-    margin: 0;
-    color: #c4b5fd;
-    font-size: 14px;
-    overflow-wrap: anywhere;
 }
 
-@keyframes playerDrop {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Mobile */
+
+@media(max-width:768px){
+
+.header{
+    padding:12px 15px;
 }
 
-@media (max-width: 380px) {
-    .player-box {
-        padding: 14px;
-        margin: 12px;
-    }
-
-    #player-info {
-        gap: 10px;
-        padding: 12px;
-    }
-
-    #player-info .player-avatar {
-        width: 52px;
-        height: 52px;
-        flex-basis: 52px;
-    }
-}
-/* ===== E-KENZO QR PAYMENT PREMIUM POLISH ===== */
-
-.khqr-modal {
-    padding: 0;
-    background: rgba(8, 12, 30, 0.72);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+.logo img{
+    width:45px;
+    height:45px;
 }
 
-.khqr-sheet {
-    width: 100%;
-    max-width: 480px;
-    max-height: 90dvh;
-    padding: 30px 20px 24px;
-    overflow-y: auto;
-    background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
-    border: 1px solid rgba(124, 58, 237, 0.12);
-    border-radius: 30px 30px 0 0;
-    box-shadow: 0 -16px 50px rgba(18, 12, 48, 0.22);
+.logo-text h1{
+    font-size:18px;
 }
 
-.khqr-sheet h2 {
-    margin: 12px 0 22px;
-    color: #321078;
-    font-size: clamp(23px, 6vw, 29px);
-    font-weight: 900;
-    letter-spacing: -0.4px;
+.logo-text p{
+    font-size:12px;
 }
 
-.khqr-image {
-    width: 100%;
-    max-width: 340px;
-    max-height: 43dvh;
-    margin: 0 auto 24px;
-    padding: 10px;
-    object-fit: contain;
-    background: #fff;
-    border: 1px solid #eee7ff;
-    border-radius: 24px;
-    box-shadow:
-        0 12px 32px rgba(49, 16, 120, 0.08),
-        0 2px 6px rgba(49, 16, 120, 0.04);
+.banner img{
+    height:160px;
 }
 
-.close-khqr {
-    top: 14px;
-    right: 16px;
-    width: 44px;
-    height: 44px;
-    background: #f1ebff;
-    border: 1px solid #e5d8ff;
-    color: #4c1d95;
-    font-size: 25px;
-    transition: transform .2s ease, background .2s ease;
+.game-grid{
+    grid-template-columns:repeat(2,1fr);
 }
 
-.close-khqr:active {
-    transform: scale(.92);
-    background: #e7dcff;
+.package-grid{
+    grid-template-columns:repeat(2,1fr);
 }
 
-.payment-timer {
-    gap: 10px;
-    margin: 20px 0 10px;
-    color: #34304a;
-    font-size: 17px;
-    font-weight: 800;
+.player-info{
+    flex-direction:column;
+    text-align:center;
 }
 
-#paymentCountdown {
-    padding: 5px 12px;
-    color: #dc3545;
-    background: #fff0f1;
-    border: 1px solid #ffd9dd;
-    border-radius: 12px;
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
+.pay-card{
+    flex-direction:row;
 }
 
-@media (max-width: 380px) {
-    .khqr-sheet {
-        padding: 26px 14px 20px;
-        border-radius: 26px 26px 0 0;
-    }
-
-    .khqr-image {
-        max-width: 300px;
-        max-height: 40dvh;
-        padding: 7px;
-        border-radius: 20px;
-    }
-
-    .close-khqr {
-        top: 10px;
-        right: 12px;
-        width: 40px;
-        height: 40px;
-    }
-       }
-   
-/* ===== E-KENZO CLEAN KHQR PAYMENT PANEL ===== */
-
-/* ផ្ទៃខាងក្រោយពេលបើកផ្ទាំងបង់ប្រាក់ */
-.khqr-modal {
-    background: rgba(15, 23, 42, 0.55);
-    -webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);
 }
 
-/* ដកស៊ុមពណ៌ស្វាយ និងពន្លឺពណ៌ស្វាយខាងក្រៅ */
-.khqr-sheet {
-    background: #ffffff;
-    border: none;
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
-    border-radius: 28px 28px 0 0;
-    padding: 28px 18px 24px;
+/* Small Phone */
+
+@media(max-width:480px){
+
+.banner img{
+    height:145px;
 }
 
-/* ចំណងជើង */
-.khqr-sheet h2 {
-    color: #321078;
-    font-size: 25px;
-    font-weight: 800;
-    margin: 12px 0 20px;
+.games h2,
+.package-section h2,
+.payment-title{
+    font-size:20px;
 }
 
-/* រក្សាផ្ទាំង KHQR ដើម */
-.khqr-image {
-    display: block;
-    width: 100%;
-    max-width: 340px;
-    max-height: 46vh;
-    height: auto;
-    object-fit: contain;
-    margin: 12px auto 22px;
-    padding: 0;
-    background: #ffffff;
-    border: none;
-    border-radius: 16px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+.package-grid{
+    grid-template-columns:1fr;
 }
 
-/* ប៊ូតុងបិទពណ៌សសាមញ្ញ */
-.close-khqr {
-    background: #f3f4f6;
-    color: #333333;
-    border: 1px solid #e5e7eb;
-    border-radius: 50%;
+.game-grid{
+    gap:10px;
 }
 
-/* ម៉ោងរាប់ថយក្រោយ */
-.payment-timer {
-    color: #333333;
-    font-weight: 700;
-    margin: 18px 0 10px;
+.telegram-float{
+    width:55px;
+    height:55px;
 }
 
-#paymentCountdown {
-    color: #dc2626;
-    background: #fff1f2;
-    border-radius: 10px;
-    padding: 4px 10px;
-    font-size: 22px;
-    font-weight: 800;
+.telegram-float img{
+    width:28px;
+    height:28px;
 }
 
-/* ទូរសព្ទ */
-@media (max-width: 380px) {
-    .khqr-sheet {
-        padding: 24px 14px 20px;
-    }
-
-    .khqr-sheet h2 {
-        font-size: 22px;
-    }
-
-    .khqr-image {
-        max-width: 300px;
-    }
-   }
-/* E-KENZO: prevent normal text selection */
-html,
-body {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-/* Keep form fields usable */
-input,
-textarea,
-[contenteditable="true"] {
-  -webkit-user-select: text;
-  user-select
-.banner-slider img {
-  width: 100%;
-  transition: opacity 0.4s ease-in-out;
-}
-/* TONNY STORE - Clear Ocean Blue */
-html,
-body {
-  min-height: 100%;
-  background: linear-gradient(
-    135deg,
-    #001F54 0%,
-    #034EA2 35%,
-    #087CCB 65%,
-    #00A6E8 100%
-  ) !important;
-  background-attachment: fixed !important;
-}
-
-main,
-section,
-.container,
-.page,
-.content {
-  background-color: transparent !important;
-}
-   
-/* TONNY STORE - FORCE OCEAN BLUE BACKGROUND */
-
-html,
-body,
-#app,
-#root,
-main,
-.main-content,
-.page,
-.home-page,
-.roblox-page {
-  background: linear-gradient(
-    135deg,
-    #003B8E 0%,
-    #0066CC 50%,
-    #00A6FF 100%
-  ) !important;
-
-  background-attachment: fixed !important;
-}
-
-/* Remove old solid backgrounds from page wrappers */
-.main-container,
-.content-wrapper,
-.page-container {
-  background-color: transparent !important;
-}
-   
-/* =====================================
-   TONNY STORE - BLUE OCEAN THEME
-   ===================================== */
-
-/* Main background */
-html,
-body {
-    background: linear-gradient(
-        135deg,
-        #001B44 0%,
-        #003B82 45%,
-        #006BB6 100%
-    ) !important;
-    background-attachment: fixed !important;
-}
-
-/* Header */
-.header,
-.ff-header {
-    background: linear-gradient(
-        135deg,
-        #003B82,
-        #0077CC
-    ) !important;
-    box-shadow: 0 8px 25px rgba(0, 80, 180, 0.3) !important;
-}
-
-/* Game section */
-.games {
-    background: linear-gradient(
-        145deg,
-        #003B82,
-        #005BAA
-    ) !important;
-}
-
-/* Roblox player section */
-.player-box {
-    background: linear-gradient(
-        145deg,
-        #003B82,
-        #006BB6
-    ) !important;
-    border-color: #38BDF8 !important;
-}
-
-/* Player information */
-#player-info {
-    background: linear-gradient(
-        135deg,
-        #075985,
-        #0369A1
-    ) !important;
-    border-color: #38BDF8 !important;
-}
-
-/* Titles */
-.player-box > h2,
-.payment-title {
-    color: #38BDF8 !important;
-}
-
-/* Purple buttons to ocean blue */
-#checkPlayerBtn,
-.pay-btn {
-    background: linear-gradient(
-        135deg,
-        #0077CC,
-        #00A6E8
-    ) !important;
-}
-
-/* Purple highlights to blue */
-.player-avatar,
-#player-id:focus {
-    border-color: #38BDF8 !important;
-}
-
-.package-card.selected {
-    border-color: #0284C7 !important;
-    box-shadow: 0 0 15px rgba(0, 166, 232, 0.3) !important;
-}
-
-.package-card:hover {
-    border-color: #0284C7 !important;
-}
-
-/* Footer */
-.site-footer {
-    background: #002B5B !important;
-}
-   
-.snow{
-    position:fixed;
-    top:-10px;
-    width:6px;
-    height:6px;
-    background:#fff;
-    border-radius:50%;
-    pointer-events:none;
-    opacity:.9;
-    animation:snowFall linear infinite;
-    z-index:9999;
-}
-
-@keyframes snowFall{
-    0%{
-        transform:translateY(-10px);
-    }
-    100%{
-        transform:translateY(110vh);
-    }
 }
