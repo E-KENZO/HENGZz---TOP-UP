@@ -791,13 +791,13 @@ font-size:17px;
 ========================= */
 
 .site-footer{
-    margin-top:40px;
-    background:#111827;
+    margin-top:0;
+    background:linear-gradient(135deg,#0f172a,#312e81,#7c3aed);
     color:#fff;
     text-align:center;
-    padding:20px;
+    padding:25px 20px;
     font-size:14px;
-   }
+}
 /* ==========================
    FREE FIRE HEADER
 ========================== */
